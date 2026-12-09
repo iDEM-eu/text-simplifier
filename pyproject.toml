@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "text-simplifier"
+version = "0.1.0"
+description = "LLM-based text simplifier with rule-based preprocessing."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Piotr Przybyła, Stefan Bott", email = "stefan.bott@upf.edu" }
+]
+dependencies = [
+  "accelerate<1.12",
+  "huggingface-hub<0.35",
+  "spacy==3.8.7",
+  "transformers==4.57.1",
+  "numpy==2.3.5",
+  "torch==2.7.0",
+  "protobuf",
+  "pillow",
+  "flask",
+  "redis",
+  "safetensors",
+  "langdetect",
+  "numpy",
+  "openai-harmony",  # for Harmony decoding
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+

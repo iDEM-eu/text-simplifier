@@ -1,0 +1,38 @@
+FROM nvidia/cuda:12.2.0-runtime-ubuntu22.04
+
+WORKDIR /code
+
+# Environment
+ENV LANG=C.UTF-8 \
+    LC_ALL=C.UTF-8 \
+    FLASK_APP=service/app.py \
+    FLASK_RUN_HOST=0.0.0.0 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONPATH=/code/src
+
+# Install Python 3
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        python3 \
+        python3-pip \
+        python3-venv \
+        curl && \
+    rm -rf /var/lib/apt/lists/*
+
+# Make "python" and "pip" point to python3 / pip3
+RUN update-alternatives --install /usr/bin/python python /usr/bin/python3 1 && \
+    update-alternatives --install /usr/bin/pip pip /usr/bin/pip3 1
+
+# Copy requirements for the service
+COPY service/requirements.txt /tmp/requirements.txt
+
+# Install Python deps (torch, transformers, etc.)
+RUN pip install --upgrade pip && \
+    pip install --no-cache-dir -r /tmp/requirements.txt
+
+# Now copy the whole repo
+COPY . .
+
+EXPOSE 5001
+
+CMD ["flask", "run", "--host=0.0.0.0", "--port=5001"]

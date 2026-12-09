@@ -1,0 +1,32 @@
+version: "3.9"
+
+
+services:
+
+  simplifier-service:
+    build:
+      context: ../text-simplifier      # repo root for simplifier
+      dockerfile: service/Dockerfile   # Dockerfile inside service/
+    container_name: simplifier-service
+    ports:
+      - "7101:5001"
+    environment:
+      HUGGING_FACE_TOKEN: "hf_token"
+    develop:
+      watch:
+        - action: sync+restart
+          path: ./service
+          target: /service/app
+
+#    secrets:
+#      - source: hugging_face_token
+#        target: hugging_face_token
+
+  # Uncomment this when you have the translator service ready
+
+volumes:
+  db_data:
+
+#secrets:
+#  hugging_face_token:
+#    external: true
